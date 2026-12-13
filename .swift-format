@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "lineLength": 120,
+  "tabWidth": 4,
+  "indentation": {
+    "spaces": 4
+  },
+  "respectsExistingLineBreaks": true,
+  "indentConditionalCompilationBlocks": false,
+  "maximumBlankLines": 1,
+  "prioritizeKeepingFunctionOutputTogether": true,
+  "rules": {
+    "NoAccessLevelOnExtensionDeclaration": false,
+    "UseSynthesizedInitializer": false,
+    "NoAssignmentInExpressions": false,
+    "GroupNumericLiterals": false,
+    "UseExplicitNilCheckInConditions": false,
+    "ReplaceForEachWithForLoop": false,
+    "UseLetInEveryBoundCaseVariable": false,
+    "UseShorthandTypeNames": false,
+    "OneVariableDeclarationPerLine": false,
+    "FullyIndirectEnum": false,
+    "AlwaysUseLowerCamelCase": false,
+    "FileScopedDeclarationPrivacy": false,
+    "NoLabelsInCasePatterns": false,
+    "IdentifiersMustBeASCII": false,
+    "NoParensAroundConditions": false,
+    "DoNotUseSemicolons": true
+  }
+}

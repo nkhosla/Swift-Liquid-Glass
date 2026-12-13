@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Liquid Glass · Native comparisons</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:14px;--bg:#f5f5f8;--card:white;--paper:#f9f9fc;--ink:#141519;--sub:#636671;--line:#dfe1e8;--accent:#1356bd;--pale:#e1edff;--tint:#ededf2;--color:#137258;--radius:17px;--title:clamp(23px,2.25vw,33px)}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--paper:#191a1e;--card:#202126;--ink:#f5f6fc;--sub:#aaaeb8;--line:#383b42;--accent:#91bdff;--pale:#1d375b;--tint:#2a2c32;--color:#68d1b5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;background:transparent;border-radius:9px;white-space:nowrap;padding:8px 11px;font-size:13px;font-weight:530}
+button:hover{background:var(--tint)}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+small,.note{font-size:12px;color:var(--sub);line-height:1.55}
+code,kbd{font:12px ui-monospace,Menlo,monospace}
+header,.bar,.group,.brand,.summary,.stats,.transport,.head{display:flex;align-items:center}
+header{height:74px;justify-content:space-between;gap:32px;padding:0 28px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{gap:12px;letter-spacing:-.03em;font-size:19px;font-weight:690}
+.mark{width:37px;height:37px;border-radius:12px;background:radial-gradient(circle at 40% 28%,#fff9 0 3%,transparent 8%),radial-gradient(ellipse at 30% 20%,#a7f2ff,transparent 55%),linear-gradient(150deg,#07bce8,#2858fb 65%,#8c45ff);box-shadow:inset 0 1px 2px #ffffffaf,0 2px 7px #28365d2a;display:grid;place-items:center}
+.mark:before{content:'';width:50%;height:57%;border-radius:70% 45% 68% 44%;background:linear-gradient(165deg,#fff9,#fff2 38%,#041bb636 50%,#fff5 91%);border:1px solid #fffc;transform:rotate(21deg);box-shadow:inset 1px -2px 4px #fff9,0 2px 6px #12278f55}
+.brand small{display:block;letter-spacing:0;font-size:11.5px;font-weight:480}
+.group{padding:3px;background:var(--tint);border-radius:11px;gap:2px}
+.group button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px #0002,0 0 0 .5px #7771}
+.group button:hover{color:var(--accent)}
+.group button span{font-size:11px;font-weight:620;color:var(--sub)}
+#mode button{padding:9px 17px}
+#method{background:var(--tint);border-radius:24px;padding:10px 16px}
+#method:hover{color:var(--accent)}
+main{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:calc(100dvh - 74px)}
+aside{padding:22px 13px 0;border-right:1px solid var(--line);background:var(--paper);height:calc(100dvh - 74px);position:sticky;top:0;display:flex;flex-direction:column}
+input[type=search]{background:var(--tint);border:none;font-size:13px;border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+aside label{display:flex;align-items:center;gap:7px;margin:0 5px}
+aside .bar{padding:12px 9px 9px;font-size:12px}
+select{border:none;background:transparent;font-size:12px;color:var(--sub);max-width:100%}
+#entries{overflow:auto;padding:0 4px 16px;scrollbar-width:thin}
+#entries button{padding:10px 11px;text-align:left;width:100%;justify-content:space-between;white-space:normal;border-radius:10px}
+#entries button+button{margin-top:2px}
+#entries button[aria-current=true]{background:var(--pale);color:var(--accent)}
+#entries button[aria-current=true] small{color:inherit}
+#entries button small{flex-shrink:0;font-size:11.5px}
+.bar,.head{justify-content:space-between;gap:12px}
+section{width:100%;max-width:1700px;margin:0 auto;padding:clamp(22px,2.6vw,44px);min-width:0}
+.head{flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:var(--title);letter-spacing:-.04em;font-weight:665}
+#eyebrow{color:var(--accent);font-weight:600;font-size:12px;margin-bottom:5px}
+#variants,.options,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#variants{justify-content:flex-end}
+.summary{gap:8px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:26px;padding:18px 2px}
+.summary b{color:var(--ink);font-weight:600}
+.tools{justify-content:space-between;margin-bottom:14px}
+.tools button,.transport button{padding:7px 11px}
+.thin{background:var(--card);border:1px solid var(--line);min-width:34px}
+.progress{display:inline-flex;align-items:center;gap:4px;color:var(--sub);font-size:12px}
+.progress span{min-width:59px;text-align:center}
+#board{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px #1b264004}
+.gallery{padding:18px;display:grid;grid-template-columns:repeat(var(--columns,3),minmax(0,1fr));gap:12px;justify-content:center;align-items:center}
+figcaption,.legend{font-weight:580;font-size:13px;letter-spacing:-.01em}
+figcaption{padding:0 4px 12px}
+.art,.crop,.wipe{width:100%;display:block;overflow:hidden}
+.art,.wipe,.film{margin:auto;position:relative;border-radius:11px;background:var(--tint);max-height:none}
+.wipe{max-height:none}
+.crop{position:relative;aspect-ratio:var(--aspect)}
+.crop img{display:block;max-width:none;position:absolute;top:0;width:100%;height:100%}
+.shader .crop{background:repeating-conic-gradient(#cccfd5 0% 25%,#ecedf0 0% 50%) 50% / 24px 24px}
+.wipe .above{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--percent,50%)) 0 0)}
+.wipe .rule{position:absolute;left:var(--percent,50%);top:0;bottom:0;width:2px;background:white;box-shadow:0 0 0 1px #0003;pointer-events:none}
+.wipe .rule:before{content:'‹ ›';display:grid;place-items:center;font-size:18px;font-weight:600;width:30px;height:30px;position:absolute;top:50%;transform:translate(-48%,-50%);border-radius:50%;background:white;color:#242629;box-shadow:0 1px 6px #3335}
+.wipe input{appearance:none;display:block;position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;opacity:0}
+.wipe input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.wipe:focus-within{outline:2px solid var(--accent);outline-offset:0}
+.compare{margin:0 auto;width:100%}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:18px 6px;align-items:stretch}
+.stats div{padding:0 15px}
+.stats div+div{border-left:1px solid var(--line)}
+.stats dt{font-size:12px;color:var(--sub)}
+.stats dd{margin-top:3px;font-size:clamp(16px,1.5vw,23px);font-weight:595;letter-spacing:-.03em}
+footer{padding:14px 2px 0}
+.film video{display:block;width:100%;max-height:65vh;background:#141517}
+.film{background:#141517;overflow:hidden}
+.film.overlay:after{display:none}
+.film.overlay video{position:absolute;inset:0;height:100%;width:100%;opacity:0;pointer-events:none}
+.film canvas{display:block;width:100%;height:auto}
+.film.delta canvas{filter:brightness(4)}
+.film.delta input,.film.delta .rule{display:none}
+.aligned{margin:12px auto 0;display:flex;align-items:center;gap:10px;max-width:620px}
+.aligned button{min-width:60px;font-size:12px;background:var(--tint);padding:7px}
+.aligned input{accent-color:var(--accent);flex:1;min-width:36px;cursor:pointer}
+.legend.delta{display:block}
+.film:after{content:'';position:absolute;width:1px;top:0;bottom:0;left:50%;background:#8888;pointer-events:none}
+.transport{gap:6px;flex-wrap:wrap;justify-content:center;padding-top:14px}
+.transport select{font-size:13px;color:var(--ink);padding:4px}
+.transport button{background:var(--tint)}
+.transport button[aria-pressed=true]{background:var(--pale);color:var(--accent)}
+.transport span{font-size:12px;min-width:68px;text-align:center}
+.timing{margin-top:12px}
+.timing summary{cursor:pointer;color:var(--ink);font-weight:550}
+.timing>div{overflow:auto;max-height:240px}
+.timing h4{font-weight:550;font-size:13px;margin:12px 0 4px;color:var(--ink)}
+.timing .received{color:var(--muted);margin-bottom:4px}
+.timing table{font-variant-numeric:tabular-nums;border-collapse:collapse;margin:6px 0}
+.timing th,.timing td{text-align:right;padding:3px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.timing tr>:first-child{text-align:left;padding-left:0}
+#event{font-size:12px;color:var(--sub);text-align:center;margin:12px 0 0}
+dialog{width:min(540px,92vw);background:var(--card);color:var(--ink);padding:26px;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 60px #0002}
+dialog::backdrop{background:#14152365;backdrop-filter:blur(6px)}
+dialog h2{font-size:23px;letter-spacing:-.035em}
+dialog h3{font-size:14px;margin-top:18px;margin-bottom:4px}
+dialog p{font-size:13px;line-height:1.55;color:var(--sub)}
+dialog .bar{margin-bottom:14px}
+dialog a{color:var(--accent)}
+#mobile{display:none}
+[hidden]{display:none!important}
+@media(max-width:1120px){main{grid-template-columns:223px minmax(0,1fr)}.stats div{padding:0 10px}.group button{font-size:12px}#mode button{padding:8px 12px}header{padding:0 18px}.gallery{padding:14px;gap:8px}}
+@media(max-width:850px){header{gap:12px;flex-wrap:wrap;height:auto;padding:14px 18px}main{display:block;min-height:0}aside{display:none}#mobile{display:block;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--ink);width:100%;margin-bottom:18px;font-size:14px}section{padding:18px}#mode{order:3;width:100%;justify-content:stretch}#mode button{flex:1}.summary{margin-top:16px}.head{margin-bottom:14px}.brand{font-size:17px}}
+@media(max-width:550px){.gallery{grid-template-columns:1fr;gap:17px}.gallery.multi .art{max-width:100%!important}.gallery.multi figcaption{padding:0 0 6px}.stats{grid-template-columns:1fr 1fr;gap:16px 0}.stats div{border:none!important;padding:0 12px}section{padding:14px}.progress{order:1}#variants{justify-content:flex-start}.transport{gap:4px}.transport button{padding:6px 8px}.group{gap:0}.group button{padding:7px 9px}.summary{font-size:12px}.tools{gap:9px;flex-wrap:wrap}#mode button{padding:8px 6px}dialog{padding:19px}.stats dt{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="mark"></div><div>Liquid Glass<small>Native comparisons</small></div></div>
+<nav id="mode" class="group" aria-label="Comparison type"></nav>
+<button id="method">How to read</button>
+</header>
+<main>
+<aside>
+<label><input type="search" id="filter" placeholder="Find an example" aria-label="Find an example" autocomplete="off"></label>
+<div class="bar"><small id="count"></small><select id="sort" aria-label="Sort examples"></select></div>
+<nav id="entries" aria-label="Examples"></nav>
+</aside>
+<section>
+<select id="mobile" aria-label="Select example"></select>
+<div class="head"><div><div id="eyebrow"></div><h1 id="topic"></h1></div><div id="variants"></div></div>
+<div class="tools"><div class="options" id="options"></div>
+<div class="progress"><button class="thin" id="back" title="Previous (←)" aria-label="Previous example">←</button><span id="position"></span><button class="thin" id="next" title="Next (→)" aria-label="Next example">→</button></div></div>
+<div id="board"><div id="display"></div><dl id="stats" class="stats"></dl></div>
+<footer class="note" id="caption"></footer>
+<div class="summary note" id="summary"></div>
+</section>
+</main>
+<dialog id="help">
+<div class="bar"><h2>How to read the comparisons</h2><button class="thin" id="close">Done</button></div>
+<p>Each example pairs the original React component in Chrome with a native SwiftUI view. The browser ran locally against <a href="https://github.com/bilalgursen/liquid-glass/tree/7780238992b64e7938f45a8273a42c84c7e68f1c">bilalgursen/liquid-glass at 7780238</a>. All the media here is local.</p>
+<h3>Scenes</h3>
+<p>The desktop viewport is 680 × 600 points at 2×. iPhone uses 402 × 874 points at both 2× and 3×. The optional iPad set uses 820 × 1180 points at 2×. Each pair uses the same display scale. The shaders limit their backing textures to 2× on both platforms. Both images use the same crop without realignment. The measured foreground includes any pixel whose RGB differs from the reference corner by more than five in either image. Mean error is the average absolute difference across those RGB channels from 0 to 255. The heatmap shows each pixel’s largest channel difference, with red amplified 4×. Font smoothing, live badges and animation phase can all contribute.</p>
+<h3>Motion</h3>
+<p>The Mac movies use the same scheduled pointer and key events on both sides. For iOS movies, XCTest presses or drags in an iPhone simulator. The browser replays the touch points recorded by the gallery. Touch timing is relative to the first pre-press screenshot. The browser and simulator can each miss a frame. The five popup lab clips use the alternative source imports. The four Wave Lab clips isolate the card from its settings sidebar. Each 24 fps preview uses the nearest actual capture at each elapsed time. Repeated frames indicate a gap between captures. These H.264 clips are for motion review only. They do not measure application frame rates or certify identical timing. Hover and touch can produce different states.</p>
+<p id="model"></p>
+<h3>Metal</h3>
+<p>The isolated shader passes receive the same textures and uniforms. The wave driver tests start with two pictures and a set of options. Each platform runs its own wave calculations, image filtering and drawing. Some cases omit a picture or disable the color layer to expose the blur. Exact means the four raw premultiplied RGBA bytes match. Visible pixels have nonzero alpha in either image. The heatmap uses 64× red amplification to show differences of one level. This comparison excludes text, layout, input, background capture and gesture physics.</p>
+<h3>Controls</h3>
+<p>Use ← and → for adjacent examples and / to search. Drag the divider in Wipe, or use the arrow keys while it is focused. In Motion you can slow playback or step one output frame at a time. Wipe draws both sides of a single movie at the same position. Difference brightens the absolute RGB difference four times. Video compression and sampling intervals can exaggerate small changes. Use Scenes and Metal for pixel measurements.</p>
+</dialog>
+<noscript>Enable JavaScript to browse this local report. The images and films are also available in the scenes, shaders and motion folders.</noscript>
+<script src="metrics.js"></script>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id);
+const D=EVIDENCE, totals=D.totals;
+const labels={
+ swap:"Play and pause labels",landing:"Slide into a new page","landing-still":"Slide with reduced motion",
+ "promise-retry":"Upload, fail, retry",
+ "carousel-fade":"Carousel with reduced motion","steps-fade":"Steps with reduced motion",
+ "slide-hint":"Shimmer and idle nudge","slide-hold":"Hold and release Space",
+ "counter-forward":"Always roll forward","counter-follow":"Reverse and interrupt a roll",
+ "date-enter":"Roll into place","date-still":"Roll with reduced motion",
+ "carousel-enter":"Play button and dots enter","steps-enter":"Step buttons enter",
+ "search-enter":"Search arrival","search-fade":"Reduced motion arrival",
+ play:"Press and release",pull:"Pull and return",menu:"Open and dismiss",select:"Select an option",
+ dropdown:"Unfold and close",fast:"Fast tempo",dialog:"Alert confirmation",tabs:"Tap and drag",
+ switch:"Toggle twice",check:"Square and circle",slide:"Confirm",slider:"Drag in both directions",
+ pay:"Payment reveal",sweep:"Sweep from top",action:"Pending to success",retry:"Retry an action",
+ search:"Focus and dismiss",date:"Preset then drag",carousel:"Drag and step", "vertical-carousel":"Drag vertically",
+ accordion:"Open a section",tiles:"Expand a tile",toast:"Stack and expand",promise:"Promise updates",
+ inline:"Inline expansion",popover:"Open a reminder",input:"Empty submission",group:"Reveal on hover",
+ badge:"Hover the badge",reduce:"Reduced motion",alarm:"Dismiss alarm",cancel:"Cancel a short slide",
+ "dark-slide":"Alarm in dark mode","tab-icons":"Switch icons","tab-tools":"Vertical drag",
+ "carousel-play":"Autoplay controls","carousel-next":"Step and select","tab-dark":"Select in dark mode",
+ stacked:"Nested dialogs",rename:"Rename dialog",typed:"Type and submit",results:"Keyboard search",
+ filters:"Search options","menu-choose":"Change an option","menu-side":"Side placement",
+ morph:"Stretch into a menu","group-options":"More actions",split:"Split button","toast-swipe":"Swipe to dismiss",
+ "toast-special":"Custom content",dock:"Store badge",add:"Add an item","select-dark":"Select in dark mode",
+ remind:"Set a reminder",minute:"Minute reel",chips:"Nested controls","menu-sub":"Open a submenu",
+ "tab-hold":"Hold and release","toast-clear":"Clear the stack","quick-press":"Rapid presses",
+ "badge-parent":"Hover the parent",checks:"Color variants",switches:"Color variants",sliders:"Color variants",
+ tints:"Tinted materials",corners:"Pull custom corners",properties:"Adjust the controls",scrim:"Readability scrim",
+ link:"Link hover",map:"Map controls",cards:"Moving highlights",widgets:"Widget highlights",
+ "badge-colors":"Hover colors",pricing:"Inline price",palette:"Palette hover",product:"Product hover",
+ "badge-tint":"Tinted badge",
+ "lab-morph":"Lab · Stretch","lab-select":"Lab · Choose an option","lab-dropdown":"Lab · Morph",
+ "lab-group-options":"Lab · More actions","lab-remind":"Lab · Set a reminder",
+ "hold-select":"Pull down and cancel","hold-menu":"Pull back to open","hold-away":"Drag away to cancel",
+ "hold-dropdown":"Pull up and return","select-again":"Reopen a selection",
+ "tune-lens":"Drag a magnifier","tune-reverse":"Outward bend","tune-keys":"Keyboard movement",
+ "tune-card":"Glisse Regular","tune-dialog":"Article and dialog",
+ "wave-token":"Token","wave-vertical":"Vertical","wave-horizontal":"Horizontal","wave-reduced":"Reduced motion"
+};
+const format=n=>n.toLocaleString("en-US");
+$("model").textContent="Independent wave calculations cover "+format(D.model.frames)+" sampled fronts and "+format(D.model.spots)+" particle positions across "+D.model.cases+" cases. The largest numeric difference was "+D.model.max.toExponential(2)+". The badge step was checked across "+format(D.model.badge.frames)+" frames with a maximum difference of "+D.model.badge.max.toExponential(2)+". The optics comparison covers "+D.model.tuner.presets+" panel presets and "+D.model.tuner.frames+" magnifier frames, with a maximum difference of "+D.model.tuner.max.toExponential(2)+". We replayed the original date reel handlers and the Swift equations across "+D.model.reel.cases+" fixed input runs. The largest difference across "+format(D.model.reel.frames)+" samples was "+D.model.reel.max.toExponential(2)+". These checks sample matching points in time and exclude rendering.";
+$("model").textContent+=" The rolling counter was checked across "+format(D.model.counter.frames)+" frames. We compared the opacity of every digit and the position, size, blur and stacking order of "+format(D.model.counter.cells)+" visible digit samples using the precision of the original CSS values.";
+$("model").textContent+=" The confirmation slider comparison covers "+format(D.model.slide.frames)+" steps across four sizes, with a maximum unrounded difference of "+D.model.slide.max.toExponential(2)+".";
+const human=s=>s.replace(/^glass-/,"").replace(/-basic$/,"").replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase());
+const filmTitle=r=>r.touch?"iOS · "+r.title:labels[r.name]||human(r.name);
+const title=r=>state.mode==="motion" ? filmTitle(r) : human(r.name);
+const nameOf=r=>state.mode==="motion" ? human(r.demo)+" · "+title(r) : title(r);
+const state={mode:"scenes",platform:"mac",theme:"light",view:"pair",filmView:"pair",order:"name",speed:1,loop:true,divider:50,filmFilter:"all",metalFilter:"all",
+  chosen:{scenes:"glass-button-clear",motion:"pull",shaders:"surface-multi"}};
+const isScene=()=>state.mode==="scenes";
+const isFilm=()=>state.mode==="motion";
+const key=()=>state.platform+"-"+state.theme;
+const batch=()=>D.scenes[key()];
+const all=()=>isScene()?batch().rows:isFilm()?D.run:D.shaders;
+const selected=()=>state.chosen[state.mode];
+const score=r=>isScene()?r.foregroundMeanRGB:isFilm()?r.duration:r.mae;
+const percent=r=>r.pixels===r.identical?"100%":r.exactPercent>99.99?">99.99%":r.exactPercent.toFixed(2)+"%";
+const metric=r=>isScene()?r.foregroundMeanRGB.toFixed(2):isFilm()?(r.duration/1000).toFixed(1)+"s":percent(r);
+const matching=()=>{
+  const term=$("filter").value.trim().toLowerCase();
+  const arr=all().filter(r=>!isFilm()||state.filmFilter==="all"||Boolean(r.touch)===(state.filmFilter==="ios"))
+    .filter(r=>state.mode!=="shaders"||state.metalFilter==="all"||r.driver===(state.metalFilter==="driver"))
+    .filter(r=>(nameOf(r)+" "+r.name+" "+(r.demo||"")).toLowerCase().includes(term));
+  return arr.sort((a,b)=>state.order==="error"&&score(b)!==score(a)?score(b)-score(a):nameOf(a).localeCompare(nameOf(b)));
+};
+function group(items,active,action,description,target) {
+  const div=document.createElement("div");
+  div.className="group";div.role="group";div.setAttribute("aria-label",description);
+  for (const [value,label,number] of items) {
+    const el=document.createElement("button");
+    el.setAttribute("aria-pressed",String(active===value));
+    el.textContent=label;el.dataset.target=value;
+    if (number) {
+      const badge=document.createElement("span");badge.textContent=number;el.append(badge);
+    }
+    el.onclick=()=>{action(value);render();$(target).querySelector('[data-target="'+value+'"]')?.focus({preventScroll:true})};
+    div.append(el);
+  }
+  return div;
+}
+function setMode(k) {
+  if(k===state.mode)return;
+  state.mode=k;state.order="name";state.filmFilter="all";state.metalFilter="all";$("filter").value="";$("entries").scrollTop=0;
+}
+function go(id) {
+  if(id) {state.chosen[state.mode]=id;render()}
+}
+function delta(n) {
+  const a=matching(),i=a.findIndex(r=>r.name===selected());
+  if(a.length)go(a[(Math.max(i,0)+n+a.length)%a.length].name);
+}
+function menu() {
+  const a=matching(),i=a.findIndex(r=>r.name===selected());
+  $("count").textContent=a.length+" examples";
+  $("position").textContent=(i<0?"–":i+1)+" / "+a.length;
+  $("next").disabled=$("back").disabled=a.length<2;
+  $("sort").replaceChildren(new Option("Name","name"),new Option(isFilm()?"Longest first":"Highest error","error"));
+  $("sort").value=state.order;
+  const list=$("entries"),y=list.scrollTop;
+  list.replaceChildren();$("mobile").replaceChildren();
+  let current;
+  for(const r of a) {
+    const b=document.createElement("button"),note=document.createElement("small");
+    b.dataset.id=r.name;
+    b.textContent=nameOf(r);
+    note.textContent=metric(r);
+    b.append(note);
+    b.onclick=()=>go(r.name);
+    if(selected()===r.name){b.setAttribute("aria-current","true");current=b}
+    list.append(b);$("mobile").append(new Option(nameOf(r),r.name,false,r.name===selected()));
+  }
+  if(!a.length)list.textContent="No examples found.";
+  list.scrollTop=y;
+  if(current) {
+    const c=current.getBoundingClientRect(),p=list.getBoundingClientRect();
+    if(c.bottom>p.bottom)list.scrollTop+=c.bottom-p.bottom;
+    else if(c.top<p.top)list.scrollTop+=c.top-p.top;
+  }
+}
+function stats(rows) {
+  $("stats").innerHTML=rows.map(([t,v])=>"<div><dt>"+t+"</dt><dd>"+v+"</dd></div>").join("");
+}
+function file(r,index) {
+  return isScene()?"scenes/"+key()+"/"+r.name+".png":"shaders/"+r.name+["-web","","-delta"][index]+".png";
+}
+function picture(r,index,label) {
+  const crop=document.createElement("div"), img=new Image();
+  crop.className="crop";
+  const dim=isScene()?r.crop:r;
+  crop.style.setProperty("--aspect",dim.width+"/"+dim.height);
+  img.src=file(r,index);img.alt=label+" — "+title(r);
+  if(isScene()){
+    img.style.width=(300+1600/r.crop.width)+"%";
+    img.style.left=(-index*(100+800/r.crop.width))+"%";
+  }
+  crop.append(img);return crop;
+}
+function images(r) {
+  const paper=$("display"),wipe=state.view==="wipe",columns=state.view==="map"?3:2;
+  const dim=isScene()?r.crop:r;
+  const a=isScene()?"Web":"WebGL", b=isScene()?batch().platform:"Metal";
+  const labels=[a,b,"Difference ×"+(isScene()?4:64)];
+  const area=document.createElement("div");
+  area.className="gallery "+(isScene()?"scene":"shader");
+  area.style.setProperty("--columns",wipe?1:columns);
+  const maxWidth="min(100%, "+Math.max(260,dim.width)+"px, "+(62*dim.width/dim.height)+"vh)";
+  if(wipe) {
+    area.innerHTML='<div class="compare"><div class="legend"><span>'+a+'</span><span>'+b+'</span></div><div class="wipe"></div></div>';
+    const w=area.querySelector(".wipe");
+    w.parentElement.style.maxWidth=maxWidth;
+    const top=picture(r,0,a);
+    top.classList.add("above");
+    const knob=document.createElement("div");knob.className="rule";
+    const slider=document.createElement("input");
+    slider.type="range";slider.value=state.divider;slider.ariaLabel="Web and native divider";
+    const update=()=>{state.divider=slider.value;w.style.setProperty("--percent",state.divider+"%")};
+    slider.oninput=update;update();
+    w.append(picture(r,1,b),top,knob,slider);
+  }else{
+    area.classList.add("multi");
+    for(let i=0;i<columns;i++){
+      const fig=document.createElement("figure"),frame=document.createElement("div");
+      frame.className="art";
+      frame.style.maxWidth=maxWidth;
+      frame.append(picture(r,i,labels[i]));
+      fig.innerHTML="<figcaption>"+labels[i]+"</figcaption>";
+      fig.append(frame);area.append(fig);
+    }
+  }
+  paper.replaceChildren(area);
+  if(isScene()){
+    const s=batch().stats;
+    stats([["Mean foreground error",r.foregroundMeanRGB.toFixed(3)],["Within 3 levels",r.within3Percent.toFixed(1)+"%"],
+      ["Over 12 levels",r.over12Percent.toFixed(1)+"%"],["Foreground pixels",format(r.foregroundPixels)]]);
+    $("caption").innerHTML="Measured before cropping, with no image alignment. Smaller error means a closer match. The foreground includes text, shadows, and the background grid. <a target='_blank' href='"+file(r,0)+"'>Open full comparison ↗</a>";
+    $("summary").innerHTML="<span>All <b>"+batch().rows.length+" "+batch().platform+" "+batch().theme.toLowerCase()+"</b> scenes</span><span>Median foreground error <b>"+s.median.toFixed(2)+" / 255</b></span><span>Weighted mean <b>"+s.weighted.toFixed(2)+" / 255</b></span>";
+  }else{
+    const t=r.driver?totals.driver:totals.isolated;
+    stats([["Exactly equal",percent(r)],["Different pixels",format(r.pixels-r.identical)],["Largest difference",r.max+" / 255"],["Visible pixels",format(r.pixels)]]);
+    $("caption").innerHTML=(r.driver?"Full wave renderer":"Isolated rendering pass")+" at "+r.width+" × "+r.height+" pixels. Mean premultiplied RGBA error "+(r.mae===0&&r.max>0?"&lt; 0.000001":Number(r.mae.toPrecision(4)))+" / 255. <a target='_blank' href='"+file(r,1)+"'>Open Metal image ↗</a>";
+    $("summary").innerHTML="<span>All <b>"+t.count+(r.driver?" wave driver":" isolated shader")+" frames</b></span><span><b>"+format(t.exact)+" / "+format(t.pixels)+"</b> visible pixels equal</span><span><b>"+format(t.over3)+"</b> over 3 levels</span>";
+  }
+}
+function comparisonLink() {
+  const address=[state.mode,selected(),state.platform,state.theme,isFilm()?state.filmView:state.view].join("/");
+  try{history.replaceState(null,"","#"+address)}catch{}
+}
+
+// Both halves of the same decoded video supply the comparison. Changing the
+// layout never restarts or seeks either animation. There is no pixel readback,
+// so this works directly from a local file, including in a disconnected browser.
+function filmLayout(box,v,r,platform) {
+  const film=box.querySelector(".film"),legend=box.querySelector(".legend");
+  const compare=box.querySelector(".compare");
+  const stage=document.createElement("div");
+  stage.className="wipe";
+  stage.innerHTML='<canvas aria-label="Aligned motion"></canvas><div class="rule"></div><input id="filmDivider" type="range" min="0" max="100" aria-label="Web share of movie">';
+  film.append(stage);
+  const canvas=stage.querySelector("canvas"),divider=stage.querySelector("input");
+  const width=canvas.width=r.width/2, height=canvas.height=r.height;
+  const ctx=canvas.getContext("2d",{alpha:false});
+  const seek=document.createElement("div");
+  seek.className="aligned";
+  seek.innerHTML='<button id="filmPlay">Play</button><input type="range" min="0" step="1" id="movieFrame" aria-label="Movie frame">';
+  compare.append(seek);
+  const play=seek.querySelector("button"),position=seek.querySelector("input");
+  position.max=r.samples-1;
+  const playState=()=>play.textContent=v.paused?"Play":"Pause";
+  play.onclick=()=>{if(v.paused)v.play().catch(playState);else v.pause()};
+  for(const event of ["play","pause","ended"])v.addEventListener(event,playState);
+  position.oninput=()=>{
+    v.pause();
+    v.currentTime=(Number(position.value)+0.001)/D.fps;
+  };
+  let painted=-1;
+  function draw(force=false) {
+    if(!v.isConnected||state.filmView==="pair"||v.readyState<2)return;
+    const i=Math.min(r.samples-1,Math.floor(v.currentTime*D.fps+0.0001));
+    if(!force&&painted===i)return;
+    painted=i;
+    position.value=i;
+    position.setAttribute("aria-valuetext","Frame "+(i+1)+" of "+r.samples+", "+Math.round(i*1000/D.fps)+" ms");
+    ctx.globalCompositeOperation="source-over";
+    ctx.drawImage(v,width,0,width,height,0,0,width,height);
+    if(state.filmView==="delta"){
+      ctx.globalCompositeOperation="difference";
+      ctx.drawImage(v,0,0,width,height,0,0,width,height);
+      ctx.globalCompositeOperation="source-over";
+    } else {
+      const x=Math.round(width*Number(divider.value)/100);
+      if(x>0)ctx.drawImage(v,0,0,x,height,0,0,x,height);
+    }
+  }
+  const menu=document.createElement("div");
+  menu.className="group";menu.role="group";menu.setAttribute("aria-label","Movie layout");
+  function layout() {
+    const pair=state.filmView==="pair",diff=state.filmView==="delta";
+    v.controls=pair;v.tabIndex=pair?0:-1;
+    stage.hidden=seek.hidden=pair;
+    film.classList.toggle("overlay",!pair);
+    film.classList.toggle("delta",diff);
+    legend.classList.toggle("delta",diff);
+    legend.innerHTML=diff?"Difference ×4 · video preview":"<span>Web</span><span>"+platform+"</span>";
+    const w=pair?r.width:r.width/2;
+    compare.style.maxWidth="min(100%, "+Math.max(540,w)+"px, "+(65*w/r.height)+"vh)";
+    for (const b of menu.children) b.setAttribute("aria-pressed",String(b.dataset.layout===state.filmView));
+    playState();
+    draw(true);
+  }
+  for(const [value,label] of [["pair","Side by side"],["wipe","Wipe"],["delta","Difference"]]){
+    const b=document.createElement("button");b.textContent=label;b.dataset.layout=value;
+    b.onclick=()=>{state.filmView=value;layout();comparisonLink()};
+    menu.append(b);
+  }
+  $("options").prepend(menu);
+  divider.value=state.divider;
+  divider.oninput=()=>{
+    state.divider=divider.value;
+    stage.style.setProperty("--percent",state.divider+"%");
+    draw(true);
+  };
+  divider.oninput();
+  v.addEventListener("loadeddata",()=>draw(true));
+  v.addEventListener("seeked",()=>draw(true));
+  layout();
+  return draw;
+}
+function motion(r) {
+  const holder=$("display"), box=document.createElement("div");
+  box.className="gallery";
+  box.style.setProperty("--columns",1);
+  const platform=r.touch?"iOS":"macOS";
+  const style="max-width:min(100%, "+Math.max(540,r.width)+"px, "+(65*r.width/r.height)+"vh)";
+  box.innerHTML='<div class="compare" style="'+style+'"><div class="legend"><span>Web</span><span>'+platform+'</span></div><div class="film"><video muted playsinline controls preload="auto" aria-label="'+title(r)+'"></video></div></div>';
+  const v=box.querySelector("video");
+  v.src="motion/"+r.name+".mp4";v.loop=state.loop;v.muted=true;
+  v.defaultPlaybackRate=state.speed;v.playbackRate=state.speed;
+  v.style.aspectRatio=r.width+"/"+r.height;
+  const panel=document.createElement("div");
+  panel.innerHTML='<div class="transport"><button id="minus" aria-label="Previous frame">−1</button><span id="timer">0 ms</span><button id="plus" aria-label="Next frame">+1</button><select id="speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option><option value="2">2×</option></select><button id="loop">Loop</button></div><div id="event"></div>';
+  box.append(panel);holder.replaceChildren(box);
+  const refreshFilm=filmLayout(box,v,r,platform);
+  $("speed").value=String(state.speed);$("speed").onchange=()=>{v.playbackRate=state.speed=Number($("speed").value)};
+  $("loop").setAttribute("aria-pressed",String(state.loop));
+  $("loop").onclick=()=>{v.loop=state.loop=!state.loop;$("loop").setAttribute("aria-pressed",String(state.loop))};
+  const step=n=>{
+    v.pause();
+    const frame=Math.min(r.samples-1,Math.max(0,Math.floor(v.currentTime*D.fps+0.0001)+n));
+    v.currentTime=(frame+0.001)/D.fps;
+  };
+  $("minus").onclick=()=>step(-1);$("plus").onclick=()=>step(1);
+  const update=()=>{
+    if(!v.isConnected)return;
+    const t=Math.min(r.samples-1,Math.floor(v.currentTime*D.fps+0.0001))*1000/D.fps;
+    refreshFilm();
+    $("timer").textContent=Math.round(t)+" ms";
+    const times=r.times.map(list=>list.reduce((a,b)=>Math.abs(a-t)<=Math.abs(b-t)?a:b));
+    const action=r.events.findLast(e=>e.at<=t);
+    const desc=action ? (action.type==="mount"?"Mount":action.type==="number"?"Set value to "+action.value:action.key?action.type+" "+action.key:(r.touch?"Touch ":"Pointer ")+action.type)+" at "+Math.round(action.at)+" ms" : "Before input";
+    $("event").textContent=desc+"    ·    Web "+Math.round(times[0])+" ms    ·    "+platform+" "+Math.round(times[1])+" ms";
+  };
+  v.onseeked=update;v.ontimeupdate=update;update();
+  const tick=()=>{if(v.isConnected&&!v.paused){update();requestAnimationFrame(tick)}};
+  v.onplay=tick;
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)v.play().catch(()=>{});
+  stats([["Duration",(r.duration/1000).toFixed(2)+" s"],["Web captures",r.times[0].length],[platform+" captures",r.times[1].length],["Output frames",r.samples]]);
+  $("caption").innerHTML="Preview at "+D.fps+" fps. Each side uses the closest capture at that time. Wipe and Difference use the compressed video. Use the frame buttons to pause and step through the preview. <a target='_blank' href='motion/"+r.name+".mp4'>Open movie ↗</a>";
+  const log=document.createElement("details");
+  log.className="timing";
+  const gaps=r.times.map(seq=>Math.round(Math.max(...seq.slice(1).map((t,i)=>t-seq[i]))));
+  log.innerHTML="<summary>Input timing and frame gaps</summary><p>Longest interval between captures was "+gaps[0]+" ms on the web and "+gaps[1]+" ms on "+platform+". Times below are in milliseconds from the start of each recording. The first time is "+(r.touch?"the original touch sample":"the scheduled event")+". The other two show browser dispatch and "+(r.touch?"arrival at the app window":"AppKit dispatch")+".</p><div><table><thead><tr><th>Input</th><th>"+(r.touch?"Sample":"Plan")+"</th><th>Web</th><th>"+platform+"</th></tr></thead><tbody></tbody></table></div>";
+  const body=log.querySelector("tbody");
+  for (const [i,e] of r.events.entries()) {
+    const row=body.insertRow();
+    const name=e.type==="number"?"Set "+e.value:e.type==="mount"?"Mount":e.key?e.type+" "+e.key:e.type+" ("+Math.round(e.x)+", "+Math.round(e.y)+")";
+    for(const value of [name,Math.round(e.at),...r.arrival.map(a=>Math.round(a[i]))])row.insertCell().textContent=value;
+  }
+  log.insertAdjacentHTML("beforeend","<h4>Events received by Chrome</h4><p class='received'>The browser can combine moves before the page receives them. This list shows each pointer and key event on the page. Estimated clock alignment uncertainty is ±"+r.uncertainty.toFixed(2)+" ms.</p><div><table><thead><tr><th>Event</th><th>Received (ms)</th><th>Gap (ms)</th></tr></thead><tbody></tbody></table></div>");
+  const received=log.querySelectorAll("tbody")[1];
+  for (const [i,e] of r.received.entries()) {
+    const row=received.insertRow();
+    const name=e.type==="number"?"Set "+e.value:e.type==="mount"?"Mount":e.type+" "+(e.key || "("+Math.round(e.x)+", "+Math.round(e.y)+")");
+    const gap=i===0?"—":(e.received-r.received[i-1].received).toFixed(1);
+    for(const value of [name,e.received.toFixed(1),gap])row.insertCell().textContent=value;
+  }
+  if(!r.events.length){
+    log.querySelector("p").textContent="Longest interval between captures was "+gaps[0]+" ms on the web and "+gaps[1]+" ms on "+platform+". This example runs automatically without input.";
+    for(const e of log.querySelectorAll("h4, div, .received"))e.remove();
+  }
+  $("caption").append(log);
+  $("summary").innerHTML="<span>All <b>"+D.run.length+" motion sequences</b></span><span><b>"+format(totals.web)+"</b> web captures</span><span><b>"+format(totals.native)+"</b> native captures</span>";
+}
+function render() {
+  const r=all().find(r=>r.name===selected())||all()[0];
+  state.chosen[state.mode]=r.name;
+  document.querySelector("video")?.pause();
+  const modes=group([["scenes","Scenes",Object.values(D.scenes).reduce((n,b)=>n+b.rows.length,0)],["motion","Motion",D.run.length],["shaders","Metal",D.shaders.length]],
+    state.mode,setMode,"Comparison type","mode");
+  $("mode").replaceChildren(...modes.children);
+  let target=$("variants"),opt=$("options");target.replaceChildren();opt.replaceChildren();
+  const item=document.createElement("button");item.className="thin";
+  if(isScene()) {
+    const platforms=[["mac","macOS 2×"],["ios","iOS 2×"],["ios3","iOS 3×"]];
+    if(EVIDENCE.scenes["ipad-light"])platforms.push(["ipad","iPad 2×"]);
+    target.append(group(platforms,state.platform,k=>state.platform=k,"Platform","variants"));
+    target.append(group([["light","Light"],["dark","Dark"]],state.theme,k=>state.theme=k,"Appearance","variants"));
+    $("eyebrow").textContent="Full scene  /  "+batch().platform+" "+batch().scale+"× · "+batch().theme;
+    const films=D.run.filter(f=>f.demo===r.name);
+    if(films.length){
+      item.textContent="▷ Motion"+(films.length===1?"":" ("+films.length+")");
+      const preferred=films.filter(f=>Boolean(f.touch)===(state.platform!=="mac"));
+      const choice=preferred.find(f=>Boolean(f.dark)===(state.theme==="dark"))||preferred[0]||films[0];
+      item.onclick=()=>{setMode("motion");state.filmFilter="all";go(choice.name)};
+    }
+  } else if(isFilm()) {
+    $("eyebrow").textContent=human(r.demo)+"  /  "+(r.dark?"Dark":"Light")+(r.reduced?" · Reduced motion":"");
+    target.append(group([["all","All"],["mac","macOS"],["ios","iOS"]],state.filmFilter,k=>{
+      $("filter").value="";
+      state.filmFilter=k;
+      const matches=matching();
+      if(matches.length&&!matches.some(m=>m.name===r.name))
+        state.chosen.motion=(matches.find(m=>m.demo===r.demo)||matches[0]).name;
+    },"Motion platform","variants"));
+    const list=D.run.filter(f=>f.demo===r.demo);
+    if(list.length>1){
+      const choice=document.createElement("select");choice.ariaLabel="Related motions";
+      list.forEach(f=>choice.append(new Option(filmTitle(f),f.name,false,f.name===r.name)));
+      choice.onchange=()=>{state.filmFilter="all";go(choice.value)};opt.append(choice);
+    }
+    if (batch().rows.some(row=>row.name===r.demo)) item.textContent="View scene ↗";
+    item.onclick=()=>{setMode("scenes");state.platform=r.touch?"ios":"mac";state.theme=r.dark?"dark":"light";go(r.demo)};
+  } else {
+    $("eyebrow").textContent=(r.driver?"Wave driver":"Isolated shader")+"  /  WebGL and Metal";
+    target.append(group([["all","All"],["isolated","Isolated passes"],["driver","Wave driver"]],state.metalFilter,k=>{
+      $("filter").value="";
+      state.metalFilter=k;
+      const matches=matching();
+      if(matches.length&&!matches.some(m=>m.name===r.name))state.chosen.shaders=matches[0].name;
+    },"Metal comparison","variants"));
+  }
+  $("topic").textContent=title(r);
+  document.title=title(r)+" · Liquid Glass";
+  if(isFilm())motion(r);
+  else {
+    opt.append(group([["pair","Side by side"],["wipe","Wipe"],["map","Heatmap"]],state.view,k=>state.view=k,"Image layout","options"));
+    images(r);
+  }
+  if(item.textContent)opt.append(item);
+  menu();
+  comparisonLink();
+}
+$("filter").oninput=()=>{
+  const matches=matching();
+  if(matches.length&&!matches.some(r=>r.name===selected()))go(matches[0].name);
+  else menu();
+};
+$("sort").onchange=e=>{state.order=e.target.value;const a=matching();if(a.length)go(a[0].name)};
+$("mobile").onchange=e=>go(e.target.value);
+$("back").onclick=()=>delta(-1);$("next").onclick=()=>delta(1);
+$("method").onclick=()=>$("help").showModal();$("close").onclick=()=>$("help").close();
+document.addEventListener("keydown",e=>{
+  if($("help").open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches("input,select,video"))return;
+  if(e.key==="/"&&$("filter").offsetWidth){e.preventDefault();$("filter").focus()}
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();delta(e.key==="ArrowLeft"?-1:1)}
+});
+function launch() {
+  const [k,id,p,t,v]=location.hash.slice(1).split("/");
+  if(["scenes","motion","shaders"].includes(k)){
+    setMode(k);
+    if(Object.hasOwn(EVIDENCE.scenes,p+"-light"))state.platform=p;
+    if(["light","dark"].includes(t))state.theme=t;
+    if(k==="motion")state.filmView=["pair","delta","wipe"].includes(v)?v:"pair";
+    else if(["pair","map","wipe"].includes(v))state.view=v;
+    if(all().some(r=>r.name===id))state.chosen[k]=id;
+  }
+  render();
+}
+window.addEventListener("hashchange",launch);
+launch();
+</script>
+</body>
+</html>

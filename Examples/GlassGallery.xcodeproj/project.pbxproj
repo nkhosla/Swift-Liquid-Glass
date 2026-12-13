@@ -1,0 +1,839 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D84548C3D450267E300FE87 /* LiquidGlass in Frameworks */ = {isa = PBXBuildFile; productRef = 84F73DC1D8DA277DD8219B87 /* LiquidGlass */; };
+		142600DBD53BC88B611F29E1 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5646B0B1CFA07D2146D03CEE /* Flow.swift */; };
+		1720ED8281B589B695C4DD7E /* ContentExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E46588C42019D3CB2BDCF2 /* ContentExamples.swift */; };
+		18A66E3A2B02B67F175B4351 /* MobileFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8F5D13FB7EE5C502C579C8F /* MobileFixtures.swift */; };
+		1EE1707320053810066FF4E7 /* TuningPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 092C448AA82FAACE297BC71D /* TuningPanel.swift */; };
+		2225AD32AD61E09F510A1C3A /* Glyphs.swift in Sources */ = {isa = PBXBuildFile; fileRef = D878C2F77E3D59AF8B4062C1 /* Glyphs.swift */; };
+		2D19DA5F73934E7E5CA05AFF /* touch.json in Resources */ = {isa = PBXBuildFile; fileRef = 6E00216444E92E12E80679EE /* touch.json */; };
+		2E6EA6AC8C72D1B4FC1A0055 /* OpticsLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DFF11F8225084AB294B9E18 /* OpticsLab.swift */; };
+		31FCE712D2FF5282E23A7E24 /* ControlLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222A99F8DBEB1C4E86CD2BA6 /* ControlLab.swift */; };
+		324D67D3785550F52D588F8B /* ThirdPartyNotices.md in Resources */ = {isa = PBXBuildFile; fileRef = C5A7E2C27B3F71694B6076C8 /* ThirdPartyNotices.md */; };
+		3B9A7D76330C30113EB01B76 /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0123F098CB1D6456C9CF7FE /* Cards.swift */; };
+		45101FC48EA21B043707FB1E /* OpticsValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB25579F1C1C05FF0B7D6A09 /* OpticsValues.swift */; };
+		452846FF68CCBF68C8AD9AC5 /* MirrorLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0889342567C58161EB3373 /* MirrorLab.swift */; };
+		4B74F5D3716C824A5E20AE55 /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902B8DABCDF0666EFDA40108 /* Navigation.swift */; };
+		5261E38899BD15DCEEBEB635 /* WaveLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6511D3B2301B5194EEAA51A /* WaveLab.swift */; };
+		5403B2FEECEC95EE9F3B3B59 /* TuningPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 092C448AA82FAACE297BC71D /* TuningPanel.swift */; };
+		556E241F55F6B1AFFF449DCD /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E2A44015CE8B20D85B1F16 /* App.swift */; };
+		58D60C94AAD70F2AA25E6619 /* Actions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6FAA6B8B9B298916C3EB0C2 /* Actions.swift */; };
+		5C4F0A7A1E893EB65E9ED5D8 /* OpticsStages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC7E411734B042CFC6FC0D /* OpticsStages.swift */; };
+		60C7C1035C10AEBF75DFB1BC /* TouchMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A98059C62824B5BE8867EAD /* TouchMotion.swift */; };
+		6254A81BCC7BC95CAEBFD78C /* TouchRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB251580FA4EE5F92B9D960 /* TouchRecorder.swift */; };
+		652CAB52810B42119A0B942D /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CDDCB8DA84FF039AA9802D9 /* Effects.swift */; };
+		655C66B4422509CF55E5DB44 /* TouchRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB251580FA4EE5F92B9D960 /* TouchRecorder.swift */; };
+		6923A8002207C1D2D2A324D1 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = FF34F5C59A806C974F688B24 /* LICENSE */; };
+		6F619362144B6007CD523909 /* SurfaceLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F8E5C16B675303F4BA8EC9 /* SurfaceLab.swift */; };
+		75F31DA7CE8B5374259D3CFD /* SurfaceLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0F8E5C16B675303F4BA8EC9 /* SurfaceLab.swift */; };
+		766685CCF3C54E8D79485F61 /* Lab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB7662E659EF3B524BBEC78 /* Lab.swift */; };
+		7729A3732010971C39A7FDBE /* ControlLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222A99F8DBEB1C4E86CD2BA6 /* ControlLab.swift */; };
+		8282AF5BB06D585D30FCC1BF /* ThirdPartyNotices.md in Resources */ = {isa = PBXBuildFile; fileRef = C5A7E2C27B3F71694B6076C8 /* ThirdPartyNotices.md */; };
+		859FB0641B625605429EDA96 /* WaveLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6511D3B2301B5194EEAA51A /* WaveLab.swift */; };
+		87CB66C0C518D8380FFF66F1 /* OpticsStages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC7E411734B042CFC6FC0D /* OpticsStages.swift */; };
+		8838039BB72E95A9F5C9B05F /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666E15267D107EEB7D268CEC /* Catalog.swift */; };
+		8A0730212FF2116963B041E8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D5218CF142A86E2EBFC9CA3 /* Assets.xcassets */; };
+		8D223727FC4B85CC5489D9DA /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666E15267D107EEB7D268CEC /* Catalog.swift */; };
+		8F404C010FAE525D01C58AD4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D5218CF142A86E2EBFC9CA3 /* Assets.xcassets */; };
+		941028F88489B41B3A041DA2 /* Flow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5646B0B1CFA07D2146D03CEE /* Flow.swift */; };
+		9FAE2A683ADE28C881F3D5B6 /* Actions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6FAA6B8B9B298916C3EB0C2 /* Actions.swift */; };
+		A500FB3B856391EF8794B94A /* StudioControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFB40D2DBAEC7F4A36A1FCA /* StudioControls.swift */; };
+		A55650A3379553C81D77FE59 /* Recipes in Resources */ = {isa = PBXBuildFile; fileRef = 9E2B870AE05CFFF9F9240EE4 /* Recipes */; };
+		AEF8F7BE82E71C0CF5B6419D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E2A44015CE8B20D85B1F16 /* App.swift */; };
+		BD0C51C8A264AEDBF3F9D378 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = FF34F5C59A806C974F688B24 /* LICENSE */; };
+		C22E8FB43846A1F0D204B7BC /* Recipes in Resources */ = {isa = PBXBuildFile; fileRef = 9E2B870AE05CFFF9F9240EE4 /* Recipes */; };
+		C2EDDF20CB1F26E8281402FC /* Popups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C140C072F263C89A9D6AF6B /* Popups.swift */; };
+		C85C644750DC1B06096E5104 /* Popups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C140C072F263C89A9D6AF6B /* Popups.swift */; };
+		CA18DBA53B9398AB683F67DA /* OpticsValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB25579F1C1C05FF0B7D6A09 /* OpticsValues.swift */; };
+		CEC5EDEE1F70144DCF4DD4A5 /* StudioControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDFB40D2DBAEC7F4A36A1FCA /* StudioControls.swift */; };
+		CFEBD70BBDF4E3E9E6278236 /* MirrorLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0889342567C58161EB3373 /* MirrorLab.swift */; };
+		D244042882222C200BE25C6F /* ExampleSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26396983409657BAEEBC593 /* ExampleSource.swift */; };
+		D36FDD74CDC66FC14295E576 /* Glyphs.swift in Sources */ = {isa = PBXBuildFile; fileRef = D878C2F77E3D59AF8B4062C1 /* Glyphs.swift */; };
+		D8BF6C883F08EE3DB2533497 /* LiquidGlass in Frameworks */ = {isa = PBXBuildFile; productRef = CC22FD0DA806C48959718FBA /* LiquidGlass */; };
+		E634644AE89B577B73DA0537 /* ContentExamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E46588C42019D3CB2BDCF2 /* ContentExamples.swift */; };
+		ECDE736574991A03EC98DD12 /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0123F098CB1D6456C9CF7FE /* Cards.swift */; };
+		EF39D70BBEB3F2817A92E4B2 /* Lab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EB7662E659EF3B524BBEC78 /* Lab.swift */; };
+		F393247586439AE7172269D4 /* Fields.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F1E6B1E17EBE2A892CB6DC /* Fields.swift */; };
+		F9582BFB3DB042F0FB19DE0F /* Effects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CDDCB8DA84FF039AA9802D9 /* Effects.swift */; };
+		FAD19C6ECAC454E3B8B8D7A0 /* ExampleSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = B26396983409657BAEEBC593 /* ExampleSource.swift */; };
+		FE337DEBAA87ABD1C15287A5 /* Fields.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0F1E6B1E17EBE2A892CB6DC /* Fields.swift */; };
+		FF44078920C19FFA2A971007 /* OpticsLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DFF11F8225084AB294B9E18 /* OpticsLab.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		12B6063292F7CEE4DE0EBBAC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 491265D39E11BF15A87BF77B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 72D5DE2E4386FE6CF7BD003F;
+			remoteInfo = GlassGalleryIOS;
+		};
+		7037D7AD203703780ECDE88D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 491265D39E11BF15A87BF77B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 72D5DE2E4386FE6CF7BD003F;
+			remoteInfo = GlassGalleryIOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08E980A861243F8DA62686E9 /* GlassGalleryUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GlassGalleryUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		092C448AA82FAACE297BC71D /* TuningPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuningPanel.swift; sourceTree = "<group>"; };
+		09E2A44015CE8B20D85B1F16 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		222A99F8DBEB1C4E86CD2BA6 /* ControlLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlLab.swift; sourceTree = "<group>"; };
+		34E46588C42019D3CB2BDCF2 /* ContentExamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentExamples.swift; sourceTree = "<group>"; };
+		3A98059C62824B5BE8867EAD /* TouchMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchMotion.swift; sourceTree = "<group>"; };
+		3C140C072F263C89A9D6AF6B /* Popups.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Popups.swift; sourceTree = "<group>"; };
+		3F0889342567C58161EB3373 /* MirrorLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorLab.swift; sourceTree = "<group>"; };
+		5562585D59B00B34401E107C /* GlassGalleryMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassGalleryMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5646B0B1CFA07D2146D03CEE /* Flow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Flow.swift; sourceTree = "<group>"; };
+		5A85301842DD7376661828CA /* GlassFixtureTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GlassFixtureTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		666E15267D107EEB7D268CEC /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		6CDDCB8DA84FF039AA9802D9 /* Effects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Effects.swift; sourceTree = "<group>"; };
+		6DFF11F8225084AB294B9E18 /* OpticsLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpticsLab.swift; sourceTree = "<group>"; };
+		6E00216444E92E12E80679EE /* touch.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = touch.json; sourceTree = "<group>"; };
+		89EC7E411734B042CFC6FC0D /* OpticsStages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpticsStages.swift; sourceTree = "<group>"; };
+		8BB251580FA4EE5F92B9D960 /* TouchRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchRecorder.swift; sourceTree = "<group>"; };
+		8D5218CF142A86E2EBFC9CA3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8EB7662E659EF3B524BBEC78 /* Lab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lab.swift; sourceTree = "<group>"; };
+		902B8DABCDF0666EFDA40108 /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		9E2B870AE05CFFF9F9240EE4 /* Recipes */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Recipes; path = ../Sources/GlassGallery/Recipes; sourceTree = SOURCE_ROOT; };
+		B0F1E6B1E17EBE2A892CB6DC /* Fields.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fields.swift; sourceTree = "<group>"; };
+		B26396983409657BAEEBC593 /* ExampleSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExampleSource.swift; sourceTree = "<group>"; };
+		B6FAA6B8B9B298916C3EB0C2 /* Actions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Actions.swift; sourceTree = "<group>"; };
+		BDFB40D2DBAEC7F4A36A1FCA /* StudioControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioControls.swift; sourceTree = "<group>"; };
+		C32CA4C7F3AE760E77757F81 /* liquid_glass_copy */ = {isa = PBXFileReference; lastKnownFileType = folder; name = liquid_glass_copy; path = ..; sourceTree = SOURCE_ROOT; };
+		C5A7E2C27B3F71694B6076C8 /* ThirdPartyNotices.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = ThirdPartyNotices.md; sourceTree = "<group>"; };
+		D0123F098CB1D6456C9CF7FE /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
+		D878C2F77E3D59AF8B4062C1 /* Glyphs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glyphs.swift; sourceTree = "<group>"; };
+		DB25579F1C1C05FF0B7D6A09 /* OpticsValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpticsValues.swift; sourceTree = "<group>"; };
+		E8F5D13FB7EE5C502C579C8F /* MobileFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileFixtures.swift; sourceTree = "<group>"; };
+		F0F8E5C16B675303F4BA8EC9 /* SurfaceLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceLab.swift; sourceTree = "<group>"; };
+		F6511D3B2301B5194EEAA51A /* WaveLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveLab.swift; sourceTree = "<group>"; };
+		F791BD6F3B3F39B4601123B3 /* GlassGalleryIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GlassGalleryIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF34F5C59A806C974F688B24 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		985C97F2548B1C8610E57F76 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D84548C3D450267E300FE87 /* LiquidGlass in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C03672C59C5A4B8AD3B560E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8BF6C883F08EE3DB2533497 /* LiquidGlass in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2DDF0F4AA2B1117C33E45FF7 /* liquid_glass_copy */ = {
+			isa = PBXGroup;
+			children = (
+				57377E8CC349047FC663D129 /* Sources */,
+				8C384A1DA62DFC4E419FD4CE /* Verification */,
+				FF34F5C59A806C974F688B24 /* LICENSE */,
+				C5A7E2C27B3F71694B6076C8 /* ThirdPartyNotices.md */,
+			);
+			name = liquid_glass_copy;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		446E8CC47E99C975402BBC1E /* GlassFixtureTests */ = {
+			isa = PBXGroup;
+			children = (
+				E8F5D13FB7EE5C502C579C8F /* MobileFixtures.swift */,
+			);
+			path = GlassFixtureTests;
+			sourceTree = "<group>";
+		};
+		57377E8CC349047FC663D129 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				9A5D53175477E2E208C0BE05 /* GlassGallery */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		591933AA479CC370F3CC07D3 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				C32CA4C7F3AE760E77757F81 /* liquid_glass_copy */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		73FB8F1285ECE57B197C87E4 = {
+			isa = PBXGroup;
+			children = (
+				446E8CC47E99C975402BBC1E /* GlassFixtureTests */,
+				78B366F4C94A6EB4C235AB89 /* GlassGalleryUITests */,
+				2DDF0F4AA2B1117C33E45FF7 /* liquid_glass_copy */,
+				591933AA479CC370F3CC07D3 /* Packages */,
+				8D5218CF142A86E2EBFC9CA3 /* Assets.xcassets */,
+				BF4274920854BE39C2E2456E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		78B366F4C94A6EB4C235AB89 /* GlassGalleryUITests */ = {
+			isa = PBXGroup;
+			children = (
+				902B8DABCDF0666EFDA40108 /* Navigation.swift */,
+				3A98059C62824B5BE8867EAD /* TouchMotion.swift */,
+			);
+			path = GlassGalleryUITests;
+			sourceTree = "<group>";
+		};
+		8C384A1DA62DFC4E419FD4CE /* Verification */ = {
+			isa = PBXGroup;
+			children = (
+				6E00216444E92E12E80679EE /* touch.json */,
+			);
+			path = Verification;
+			sourceTree = "<group>";
+		};
+		9A5D53175477E2E208C0BE05 /* GlassGallery */ = {
+			isa = PBXGroup;
+			children = (
+				B6FAA6B8B9B298916C3EB0C2 /* Actions.swift */,
+				09E2A44015CE8B20D85B1F16 /* App.swift */,
+				D0123F098CB1D6456C9CF7FE /* Cards.swift */,
+				666E15267D107EEB7D268CEC /* Catalog.swift */,
+				34E46588C42019D3CB2BDCF2 /* ContentExamples.swift */,
+				222A99F8DBEB1C4E86CD2BA6 /* ControlLab.swift */,
+				6CDDCB8DA84FF039AA9802D9 /* Effects.swift */,
+				B26396983409657BAEEBC593 /* ExampleSource.swift */,
+				B0F1E6B1E17EBE2A892CB6DC /* Fields.swift */,
+				5646B0B1CFA07D2146D03CEE /* Flow.swift */,
+				D878C2F77E3D59AF8B4062C1 /* Glyphs.swift */,
+				8EB7662E659EF3B524BBEC78 /* Lab.swift */,
+				3F0889342567C58161EB3373 /* MirrorLab.swift */,
+				6DFF11F8225084AB294B9E18 /* OpticsLab.swift */,
+				89EC7E411734B042CFC6FC0D /* OpticsStages.swift */,
+				DB25579F1C1C05FF0B7D6A09 /* OpticsValues.swift */,
+				3C140C072F263C89A9D6AF6B /* Popups.swift */,
+				9E2B870AE05CFFF9F9240EE4 /* Recipes */,
+				BDFB40D2DBAEC7F4A36A1FCA /* StudioControls.swift */,
+				F0F8E5C16B675303F4BA8EC9 /* SurfaceLab.swift */,
+				8BB251580FA4EE5F92B9D960 /* TouchRecorder.swift */,
+				092C448AA82FAACE297BC71D /* TuningPanel.swift */,
+				F6511D3B2301B5194EEAA51A /* WaveLab.swift */,
+			);
+			path = GlassGallery;
+			sourceTree = "<group>";
+		};
+		BF4274920854BE39C2E2456E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A85301842DD7376661828CA /* GlassFixtureTests.xctest */,
+				F791BD6F3B3F39B4601123B3 /* GlassGalleryIOS.app */,
+				5562585D59B00B34401E107C /* GlassGalleryMac.app */,
+				08E980A861243F8DA62686E9 /* GlassGalleryUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		72D5DE2E4386FE6CF7BD003F /* GlassGalleryIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7DE491B012638CB4F302D7DC /* Build configuration list for PBXNativeTarget "GlassGalleryIOS" */;
+			buildPhases = (
+				71D8AE02E31A3D514598E0E4 /* Sources */,
+				0C5A29D9C75DA984228DE0AF /* Resources */,
+				985C97F2548B1C8610E57F76 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassGalleryIOS;
+			packageProductDependencies = (
+				84F73DC1D8DA277DD8219B87 /* LiquidGlass */,
+			);
+			productName = GlassGalleryIOS;
+			productReference = F791BD6F3B3F39B4601123B3 /* GlassGalleryIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9704CA2AADBD9B177021A3F2 /* GlassFixtureTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B9ABD1A0750A69B1EA3071B /* Build configuration list for PBXNativeTarget "GlassFixtureTests" */;
+			buildPhases = (
+				CA0D68642688B81078EE86CB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				38B4C6ECE767D58AB79A6932 /* PBXTargetDependency */,
+			);
+			name = GlassFixtureTests;
+			packageProductDependencies = (
+			);
+			productName = GlassFixtureTests;
+			productReference = 5A85301842DD7376661828CA /* GlassFixtureTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DC429D5C6E85F8699581584E /* GlassGalleryUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F834C75AA72FED42F37DAA07 /* Build configuration list for PBXNativeTarget "GlassGalleryUITests" */;
+			buildPhases = (
+				9C72AF69C66113F49B71D437 /* Sources */,
+				27A5391D004BEF087EED867D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4AEF3F2E89275837872F94A0 /* PBXTargetDependency */,
+			);
+			name = GlassGalleryUITests;
+			packageProductDependencies = (
+			);
+			productName = GlassGalleryUITests;
+			productReference = 08E980A861243F8DA62686E9 /* GlassGalleryUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FC2B17DA12ECE0B6DD36107B /* GlassGalleryMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A02C15B2E226FFB7CC8EF02F /* Build configuration list for PBXNativeTarget "GlassGalleryMac" */;
+			buildPhases = (
+				F203F4904541F616B0D83ADB /* Sources */,
+				9E91BD61C08C9A01A505C426 /* Resources */,
+				C03672C59C5A4B8AD3B560E3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GlassGalleryMac;
+			packageProductDependencies = (
+				CC22FD0DA806C48959718FBA /* LiquidGlass */,
+			);
+			productName = GlassGalleryMac;
+			productReference = 5562585D59B00B34401E107C /* GlassGalleryMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		491265D39E11BF15A87BF77B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					DC429D5C6E85F8699581584E = {
+						TestTargetID = 72D5DE2E4386FE6CF7BD003F;
+					};
+				};
+			};
+			buildConfigurationList = C5EA4CE97645A993BC039FC8 /* Build configuration list for PBXProject "GlassGallery" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 73FB8F1285ECE57B197C87E4;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ADB159954E575D6199C7C26C /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BF4274920854BE39C2E2456E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9704CA2AADBD9B177021A3F2 /* GlassFixtureTests */,
+				72D5DE2E4386FE6CF7BD003F /* GlassGalleryIOS */,
+				FC2B17DA12ECE0B6DD36107B /* GlassGalleryMac */,
+				DC429D5C6E85F8699581584E /* GlassGalleryUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0C5A29D9C75DA984228DE0AF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A0730212FF2116963B041E8 /* Assets.xcassets in Resources */,
+				6923A8002207C1D2D2A324D1 /* LICENSE in Resources */,
+				A55650A3379553C81D77FE59 /* Recipes in Resources */,
+				8282AF5BB06D585D30FCC1BF /* ThirdPartyNotices.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		27A5391D004BEF087EED867D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D19DA5F73934E7E5CA05AFF /* touch.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9E91BD61C08C9A01A505C426 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F404C010FAE525D01C58AD4 /* Assets.xcassets in Resources */,
+				BD0C51C8A264AEDBF3F9D378 /* LICENSE in Resources */,
+				C22E8FB43846A1F0D204B7BC /* Recipes in Resources */,
+				324D67D3785550F52D588F8B /* ThirdPartyNotices.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		71D8AE02E31A3D514598E0E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9FAE2A683ADE28C881F3D5B6 /* Actions.swift in Sources */,
+				AEF8F7BE82E71C0CF5B6419D /* App.swift in Sources */,
+				ECDE736574991A03EC98DD12 /* Cards.swift in Sources */,
+				8838039BB72E95A9F5C9B05F /* Catalog.swift in Sources */,
+				E634644AE89B577B73DA0537 /* ContentExamples.swift in Sources */,
+				31FCE712D2FF5282E23A7E24 /* ControlLab.swift in Sources */,
+				F9582BFB3DB042F0FB19DE0F /* Effects.swift in Sources */,
+				FAD19C6ECAC454E3B8B8D7A0 /* ExampleSource.swift in Sources */,
+				F393247586439AE7172269D4 /* Fields.swift in Sources */,
+				941028F88489B41B3A041DA2 /* Flow.swift in Sources */,
+				2225AD32AD61E09F510A1C3A /* Glyphs.swift in Sources */,
+				EF39D70BBEB3F2817A92E4B2 /* Lab.swift in Sources */,
+				CFEBD70BBDF4E3E9E6278236 /* MirrorLab.swift in Sources */,
+				2E6EA6AC8C72D1B4FC1A0055 /* OpticsLab.swift in Sources */,
+				87CB66C0C518D8380FFF66F1 /* OpticsStages.swift in Sources */,
+				CA18DBA53B9398AB683F67DA /* OpticsValues.swift in Sources */,
+				C2EDDF20CB1F26E8281402FC /* Popups.swift in Sources */,
+				A500FB3B856391EF8794B94A /* StudioControls.swift in Sources */,
+				75F31DA7CE8B5374259D3CFD /* SurfaceLab.swift in Sources */,
+				6254A81BCC7BC95CAEBFD78C /* TouchRecorder.swift in Sources */,
+				5403B2FEECEC95EE9F3B3B59 /* TuningPanel.swift in Sources */,
+				859FB0641B625605429EDA96 /* WaveLab.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C72AF69C66113F49B71D437 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B74F5D3716C824A5E20AE55 /* Navigation.swift in Sources */,
+				60C7C1035C10AEBF75DFB1BC /* TouchMotion.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0D68642688B81078EE86CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18A66E3A2B02B67F175B4351 /* MobileFixtures.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F203F4904541F616B0D83ADB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				58D60C94AAD70F2AA25E6619 /* Actions.swift in Sources */,
+				556E241F55F6B1AFFF449DCD /* App.swift in Sources */,
+				3B9A7D76330C30113EB01B76 /* Cards.swift in Sources */,
+				8D223727FC4B85CC5489D9DA /* Catalog.swift in Sources */,
+				1720ED8281B589B695C4DD7E /* ContentExamples.swift in Sources */,
+				7729A3732010971C39A7FDBE /* ControlLab.swift in Sources */,
+				652CAB52810B42119A0B942D /* Effects.swift in Sources */,
+				D244042882222C200BE25C6F /* ExampleSource.swift in Sources */,
+				FE337DEBAA87ABD1C15287A5 /* Fields.swift in Sources */,
+				142600DBD53BC88B611F29E1 /* Flow.swift in Sources */,
+				D36FDD74CDC66FC14295E576 /* Glyphs.swift in Sources */,
+				766685CCF3C54E8D79485F61 /* Lab.swift in Sources */,
+				452846FF68CCBF68C8AD9AC5 /* MirrorLab.swift in Sources */,
+				FF44078920C19FFA2A971007 /* OpticsLab.swift in Sources */,
+				5C4F0A7A1E893EB65E9ED5D8 /* OpticsStages.swift in Sources */,
+				45101FC48EA21B043707FB1E /* OpticsValues.swift in Sources */,
+				C85C644750DC1B06096E5104 /* Popups.swift in Sources */,
+				CEC5EDEE1F70144DCF4DD4A5 /* StudioControls.swift in Sources */,
+				6F619362144B6007CD523909 /* SurfaceLab.swift in Sources */,
+				655C66B4422509CF55E5DB44 /* TouchRecorder.swift in Sources */,
+				1EE1707320053810066FF4E7 /* TuningPanel.swift in Sources */,
+				5261E38899BD15DCEEBEB635 /* WaveLab.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		38B4C6ECE767D58AB79A6932 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 72D5DE2E4386FE6CF7BD003F /* GlassGalleryIOS */;
+			targetProxy = 12B6063292F7CEE4DE0EBBAC /* PBXContainerItemProxy */;
+		};
+		4AEF3F2E89275837872F94A0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 72D5DE2E4386FE6CF7BD003F /* GlassGalleryIOS */;
+			targetProxy = 7037D7AD203703780ECDE88D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2B88084DF71EAF67B77C5470 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Glass Gallery";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		313C92A84E413BD1A2D867E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample.UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GlassGalleryIOS;
+			};
+			name = Debug;
+		};
+		3A61028E82A9CFC0EF1CB1BC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4440235DA71627295D7A84AF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Glass Gallery";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		471A3F46F66D086E1C52A130 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		780E8F965C4169A06121BFAC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Gallery-iOS.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Glass Gallery";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9F772439D8F7AACE2D288501 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Gallery-iOS.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Glass Gallery";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A9CAD5C59974AC7C790F39E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample.Fixtures;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GlassGalleryIOS.app/GlassGalleryIOS";
+			};
+			name = Release;
+		};
+		B3DFF39619B09041651243F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample.UITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = GlassGalleryIOS;
+			};
+			name = Release;
+		};
+		D0477CDAEE39D160DCDFBAC6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.liquidglass.sample.Fixtures;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GlassGalleryIOS.app/GlassGalleryIOS";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7DE491B012638CB4F302D7DC /* Build configuration list for PBXNativeTarget "GlassGalleryIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				780E8F965C4169A06121BFAC /* Debug */,
+				9F772439D8F7AACE2D288501 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B9ABD1A0750A69B1EA3071B /* Build configuration list for PBXNativeTarget "GlassFixtureTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0477CDAEE39D160DCDFBAC6 /* Debug */,
+				A9CAD5C59974AC7C790F39E3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A02C15B2E226FFB7CC8EF02F /* Build configuration list for PBXNativeTarget "GlassGalleryMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4440235DA71627295D7A84AF /* Debug */,
+				2B88084DF71EAF67B77C5470 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C5EA4CE97645A993BC039FC8 /* Build configuration list for PBXProject "GlassGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A61028E82A9CFC0EF1CB1BC /* Debug */,
+				471A3F46F66D086E1C52A130 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F834C75AA72FED42F37DAA07 /* Build configuration list for PBXNativeTarget "GlassGalleryUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				313C92A84E413BD1A2D867E9 /* Debug */,
+				B3DFF39619B09041651243F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		ADB159954E575D6199C7C26C /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		84F73DC1D8DA277DD8219B87 /* LiquidGlass */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LiquidGlass;
+		};
+		CC22FD0DA806C48959718FBA /* LiquidGlass */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LiquidGlass;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 491265D39E11BF15A87BF77B /* Project object */;
+}

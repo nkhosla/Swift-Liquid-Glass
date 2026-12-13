@@ -1,0 +1,105 @@
+name: GlassGallery
+options:
+  minimumXcodeGenVersion: 2.39.0
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+  groupSortPosition: top
+  createIntermediateGroups: true
+packages:
+  NativeGlass:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: 1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_EMIT_LOC_STRINGS: YES
+targetTemplates:
+  Gallery:
+    type: application
+    sources:
+      - path: ../Sources/GlassGallery
+        excludes: [Recipes]
+      - path: ../Sources/GlassGallery/Recipes
+        type: folder
+        buildPhase: resources
+      - path: Assets.xcassets
+      - path: ../LICENSE
+        buildPhase: resources
+      - path: ../ThirdPartyNotices.md
+        buildPhase: resources
+    dependencies:
+      - package: NativeGlass
+        product: LiquidGlass
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liquidglass.sample
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+        INFOPLIST_KEY_CFBundleDisplayName: Glass Gallery
+        ENABLE_HARDENED_RUNTIME: YES
+targets:
+  GlassGalleryIOS:
+    templates: [Gallery]
+    platform: iOS
+    settings:
+      base:
+        INFOPLIST_FILE: Gallery-iOS.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown
+  GlassGalleryMac:
+    templates: [Gallery]
+    platform: macOS
+    settings:
+      base:
+        ENABLE_APP_SANDBOX: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+  GlassFixtureTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [GlassFixtureTests]
+    dependencies:
+      - target: GlassGalleryIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liquidglass.sample.Fixtures
+  GlassGalleryUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: GlassGalleryUITests
+      - path: ../Verification/touch.json
+        buildPhase: resources
+    dependencies:
+      - target: GlassGalleryIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.liquidglass.sample.UITests
+schemes:
+  GlassFixtures:
+    build:
+      targets:
+        GlassGalleryIOS: all
+        GlassFixtureTests: [test]
+    test:
+      targets: [GlassFixtureTests]
+  GlassGallery:
+    build:
+      targets:
+        GlassGalleryIOS: all
+        GlassGalleryUITests: [test]
+    test:
+      targets: [GlassGalleryUITests]
+    run:
+      config: Debug
+  GlassGalleryMac:
+    build:
+      targets:
+        GlassGalleryMac: all
+    run:
+      config: Debug
