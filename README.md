@@ -41,7 +41,7 @@ Choose **Tune controls** to open the Inspector. Search across **748 settings**, 
 
 ## Add the library
 
-In Xcode choose **File → Add Package Dependencies → Add Local**, select the directory containing [Package.swift](Package.swift), then add the **LiquidGlass** product to your app target. Keep the package resources with the target. SwiftPM bundles the fonts, Metal source and license notices automatically. You can also use `.package(path: "../LiquidGlass")` and `.product(name: "LiquidGlass", package: "LiquidGlass")` in a client manifest when the local directory is named `LiquidGlass`.
+In Xcode choose **File → Add Package Dependencies → Add Local**, select the directory containing [Package.swift](Package.swift), then add the **LiquidGlass** product to your app target. Keep the package resources with the target. SwiftPM bundles the fonts, Metal source and license notices automatically. An app assembled from a command-line `swift build`, without Xcode, copies `LiquidGlass_LiquidGlass.bundle` from the build directory into its `Contents/Resources` before signing. The library looks there first. You can also use `.package(path: "../LiquidGlass")` and `.product(name: "LiquidGlass", package: "LiquidGlass")` in a client manifest when the local directory is named `LiquidGlass`.
 
 For a prebuilt module, add the local `LiquidGlass.xcframework` to your target with **Embed & Sign**. See [binary integration and build checks](Packaging/README.md). Choose either the package or the framework for each app.
 
